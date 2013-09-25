@@ -1,0 +1,111 @@
+##  Installation / compatibility
+
+### Initialization
+
+* Synapse expects a `su` program in the environment PATH to execute.
+* Synapse expects a `uci` program in the environment PATH to execute.
+
+`uci` is expected to serve two possible parameters in its first parameter position;
+
+* `uci config` which will return via standard output a JSON formatted configuration output representing the element domain model.
+* `uci actionpath` which will return via standard output a plaintext absolute path to the folder containing the helper executables.
+
+### Actions
+
+An action is any executable found in the location provided by `uci actionpath`.
+
+An action is expected to be in itself a unique identifier inside the domain model of the application.
+Parameters may be concatenated to the action's executable name; the resulting string is an element's action.
+
+Example: `generic /sys/block/mmcblk0/queue/read_ahead_kb` defines an action to the `generic` executable and always passes `/sys/block/mmcblk0/queue/read_ahead_kb` as its first parameter.
+
+Action executables are expected to have two modes of functioning:
+* Read-mode; The action is executed without any additional parameters, and is expected to return via standard output an _action-value_.
+* Write-mode; The action is executed with an additional parameter representing an _action-value_, and is expected to return via standard output an _action-value_.
+
+An _action-value_ is an arbitrary value of undefined type and length, terminated by a `\n` newline character.
+
+Example: `generic`
+```sh
+if [ -f $1 ];then
+	if [[ ! -z $2 ]]; then
+		echo $2 > $1
+	fi
+
+	echo `cat $1`
+fi
+```
+The above action executable takes a file path and returns its contents. If an action-value is passed on, the action-value is forwarded to the standard input of the given file path.
+
+In the case of `generic /sys/block/mmcblk0/queue/read_ahead_kb`, it will read out the file and output it via standard output, or pipe the given parameter into the file's standard input and then read out the file to standard output.
+
+The point of actions are that they be used as configurable and dynamic translation layers which provide large amount of flexibility.
+
+Advanced example: `colour`
+```sh
+if [[ ! -z $2 ]]; then
+	let "RC=($((16$2)) & 16711680) >> 16";
+	let "GC=($((16$2)) & 65280) >> 8";
+	let "BC=$((16$2)) & 255";
+fi
+
+case $1 in
+
+scr_red)	;&
+scr_green)	;&
+scr_blue)	;&
+scr_yellow)	;&
+scr_cyan)	;&
+scr_magenta)	;&
+scr_white)	;&
+scr_black)
+	P=/sys/class/misc/mdnie/hook_control/
+
+	if [[ ! -z $2 ]]; then
+		echo $RC > $P/$1_red
+		echo $GC > $P/$1_green
+		echo $BC > $P/$1_blue
+	fi
+
+	echo $(printf "#%02X%02X%02X\n" $(cat $P/$1_red) $(cat $P/$1_green) $(cat $P/$1_blue))
+	;;
+esac
+```
+The above translates a hexadecimal representation of a colour to, and from three sysfs nodes representing each component in decimal.
+
+### JSON domain model
+
+`uci config`, as mentioned, is expected to output a JSON formatted domain model of the interface elements.
+
+The root structure is:
+```json
+{
+    "sections": [
+     ....
+    ]
+}
+```
+
+The root object contains a `sections` name/value pair whose value is an array of objects representing sections.
+
+A section is defined as:
+```json
+{
+    "name":"Section name example",
+    "elements":[
+      ....
+    ]
+} 
+```
+
+A section contains a `name` key with the name of the section as its value, and an `elements` key with an array of objects as its values.
+
+**NOTE:** The parser accepts non-strictly formatted JSON as input, such that structures as the following are still correctly interpreted:
+```json
+{
+    name:MySection,
+    elements: [
+      ....
+    ]
+}
+```
