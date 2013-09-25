@@ -139,9 +139,6 @@ A fully valid domain model can be now built given the previous described element
                   action:"generic /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq"
                }
             },
-               }
-            },
- 
          ]
       },
       {
