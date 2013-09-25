@@ -110,7 +110,11 @@ A section contains a `name` key with the name of the section as its value, and a
 }
 ```
 
-A fully valid domain model can be build given the previous elements:
+Each element represents a View inside the LinearLayout of a section.
+For a listing of available elements and their JSON notations please read:
+###[Element listing and documentation](https://github.com/AndreiLux/Synapse/wiki/Element-listing-and-documentation)
+
+A fully valid domain model can be now built given the previous described elements:
 ```javascript
 {
    sections:[
