@@ -109,3 +109,69 @@ A section contains a `name` key with the name of the section as its value, and a
     ]
 }
 ```
+
+A fully valid domain model can be build given the previous elements:
+```javascript
+{
+   sections:[
+      {
+         name:CPU,
+         elements:[
+            {
+               STitleBar:{
+                  title:"CPUFreq scaling"
+               }
+            },
+            {
+               SSeekBar:{
+                  title:"CPU max frequency",
+                  description:"Set the maximum freqency the CPU scales up to.",
+                  unit:"MHz",
+                  step:100000,
+                  weight:0.001,
+                  min:100000,
+                  max:2000000,
+                  default:1600000,
+                  action:"generic /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq"
+               }
+            },
+               }
+            },
+ 
+         ]
+      },
+      {
+         name:GPU,
+         elements:[
+            {
+               SPane:{
+                  title:"GPU scaling settings",
+                  description:"By editing the following configurables you can change the performance behaviour of the GPU."
+               }
+            },
+            {
+               SOptionList:{
+                  title:"GPU max freq",
+                  description:"Set the maximum freqency the GPU scales up to.",
+                  default:480,
+                  unit:"MHz",
+                  action:"generic /sys/devices/platform/pvrsrvkm.0/sgx_dvfs_max_lock",
+                  values:[
+                     700,
+                     640,
+                     600,
+                     532,
+                     480,
+                     350,
+                     266,
+                     177,
+                  ]
+               }
+            },
+         ]
+      }
+   ]
+}
+```
+
+The domain models can be extended in breadth with no limit. [Here is an example of a 7-section model with over 150 elements.](https://gist.github.com/AndreiLux/6702092)
