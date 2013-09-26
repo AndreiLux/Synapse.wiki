@@ -1,5 +1,7 @@
 ##  Installation / compatibility
 
+[**Download on the Play Store**](https://play.google.com/store/apps/details?id=com.af.synapse)
+
 ### Initialization
 
 * Synapse expects a `su` program in the environment PATH to execute.
