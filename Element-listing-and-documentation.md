@@ -23,5 +23,118 @@ Below is a list of all current recognized elements.
 
 **NOTE:** For presentational purposes, the outer braces of the element JSON object in the examples are omitted, but still required.
 
-### STitleBar
+
+
+***
+
+
+
+## STitleBar
+
+![STitleBar](http://i.imgur.com/3mS08CG.png)
+
+```javascript
+               STitleBar:{
+                  title:"Blinking effect"
+               }
+```
+
+An STitleBar creates a simple pane with highlighted background and bold, bright text.
+
+**Parameters:**
+* _**`title`**_ String _@required_ : The text which appears on the pane.
+
+
+
+***
+
+
+
+## SDescription
+
+![SDescription](http://i.imgur.com/Rkihe1H.png)
+
+```javascript
+               SDescription:{
+                  description:"The notification LED has two brightness modes, depending on the external brightness detected by the light sensor."
+               }
+```
+
+An SDescription creates a simple text element with secondary dimmer textcolour.
+
+**Parameters:**
+* _**`description`**_ String _@required_ : The given text which appears.
+
+
+
+***
+
+
+
+## SPane
+
+![SPane](http://i.imgur.com/v5WDlZZ.png)
+
+```javascript
+               SPane:{
+                  title:"Brightness",
+                  description:"The notification LED has two brightness modes, depending on the external brightness detected by the light sensor."
+               }
+```
+
+An SPane creates combines an STitleBar with an SDescription for simplicity's sake.
+
+**Parameters:**
+* _**`title`**_ String : The text which appears on the pane.
+* _**`description`**_ String : The given text which appears.
+
+
+
+***
+
+
+
+## SSeekBar
+
+![SSeekBar1](http://i.imgur.com/SBDoU7H.png)
+
+```javascript
+               SSeekBar:{
+                  title:"Low light environment brightness",
+                  min:1,
+                  max:120,
+                  unit:"mA",
+                  weight:0.125,
+                  default:5,
+                  action:"generic /sys/class/sec/led/led_lowpower_current"
+               }
+```
+![SSeekBar2](http://i.imgur.com/5EU4byu.png)
+
+```javascript
+               SSeekBar:{
+                  title:"Fade-in time period",
+                  description:"Sets the time period of the rising slope.",
+                  max:2000,
+                  unit:"ms",
+                  step:50,
+                  default:300,
+                  action:"generic /sys/class/sec/led/led_fade_in_time"
+               }
+```
+
+An SSeekBar creates a progress-bar with a seeking element, optional title and description, and fine-tuning step decrease and increase buttons.
+
+Title and description are inherited from STitleBar and padded on the left-side of the element to point out to which element they belong.
+
+**Parameters:**
+* _**`title`**_ String : The text which appears on the pane.
+* _**`description`**_ String : The given text which appears.
+* _**`max`**_ Integer _@required_ : The maximum value in the seek range.
+* _**`min`**_ Integer : The minimum value in the seek range. Defaults to 0 if not supplied.
+* _**`step`**_ Integer : Step size the in which values are seekable. Defaults to 1 if not supplied.
+* _**`unit`**_ String : The unit measure to be appended to the value labels.
+* _**`weight`**_ Float : An arbitrary multiplier applied _only to the value labels_ for presentational purposes.
+* _**`default`**_ String : The default action-value to which the element may be reset to.
+* _**`action`**_ String _@required_ : The element's action identifier.
 
