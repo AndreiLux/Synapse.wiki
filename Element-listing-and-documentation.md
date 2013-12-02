@@ -38,12 +38,16 @@ Below is a list of all current recognized elements.
                   title:"Blinking effect"
                }
 ```
+```javascript
+               STitleBar:{
+                  title:{en:"Blinking effect", fr:"Effet de clignotement"}
+               }
+```
 
 An STitleBar creates a simple pane with highlighted background and bold, bright text.
 
 **Parameters:**
-* _**`title`**_ String _@required_ : The text which appears on the pane.
-
+* _**`title`**_ String/Object _@required_ : The text which appears on the pane.
 
 
 ***
@@ -60,10 +64,19 @@ An STitleBar creates a simple pane with highlighted background and bold, bright 
                }
 ```
 
+```javascript
+               SDescription:{
+                  description:{ 
+                     en:"The notification LED has two brightness modes, depending on the external brightness detected by the light sensor.",
+                     fr:"L'LED de notification a deux modes de luminosité, en fonction de la luminosité extérieure détectée par le capteur de lumière."
+                  }
+               }
+```
+
 An SDescription creates a simple text element with secondary dimmer textcolour.
 
 **Parameters:**
-* _**`description`**_ String _@required_ : The given text which appears.
+* _**`description`**_ String/Object _@required_ : The given text which appears.
 
 
 
