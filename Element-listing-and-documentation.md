@@ -151,3 +151,33 @@ Title and description are inherited from STitleBar and padded on the left-side o
 * _**`default`**_ String : The default action-value to which the element may be reset to.
 * _**`action`**_ String _@required_ : The element's action identifier.
 
+
+
+***
+
+
+
+## SLiveLabel
+
+![SPane](http://i.imgur.com/WZROd8a.png)
+
+```javascript
+               SLiveLabel:{
+                  title:"CPU temperature",
+                  description:"Temperature sensor data as read from the A15 cores. The A7 cores do not have dedicated sensors."
+                  refresh:250,
+                  action:"echo $(echo $(cat /sys/devices/platform/exynos5-tmu/curr_temp | tr , \" \") | { read C0 C1 C2 C3; echo \"Core 0:${C0%?}C° Core 1:${C1%?}C°@nCore 2:${C2%?}C° Core 3:${C3%?}C°\"; })"
+               }
+```
+
+An SPane creates combines an STitleBar with an SDescription for simplicity's sake.
+
+**Parameters:**
+* _**`title`**_ String : The text which appears as a title label.
+* _**`description`**_ String : The given text which appears.
+* _**`refresh`**_ Integer : The refresh rate in milliseconds of the element. Has a fixed minima of 50ms. Defaults to 2500 if not supplied.
+* _**`action`**_ String _@required_ : The element's action identifier.
+
+**NOTES:** 
+* If an action is provided as in-line bash script, as in the example, please be aware of additional need of character escaping due to JSON formatting.
+* Due to limitations in how actions are handled, `\n` newlines are omitted. Use `@n` to create a newline in the resulting TextView.
