@@ -176,6 +176,7 @@ An SPane creates combines an STitleBar with an SDescription for simplicity's sak
 * _**`title`**_ String : The text which appears as a title label.
 * _**`description`**_ String : The given text which appears.
 * _**`refresh`**_ Integer : The refresh rate in milliseconds of the element. Has a fixed minima of 50ms. Defaults to 2500 if not supplied.
+* _**`style`**_ String : [ "bold", "italic", "italic bold" ]. Defaults to normal if not supplied.
 * _**`action`**_ String _@required_ : The element's action identifier.
 
 **NOTES:** 
