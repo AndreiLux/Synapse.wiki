@@ -2,6 +2,8 @@
 
 [**Download on the Play Store**](https://play.google.com/store/apps/details?id=com.af.synapse)
 
+If you wish to discuss it on XDA: [Here's a group for it.](http://forum.xda-developers.com/group.php?groupid=1289)
+
 ### Initialization
 
 * Synapse expects a `su` program in the environment PATH to execute.
