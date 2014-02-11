@@ -14,11 +14,18 @@ If you wish to discuss it on XDA: [Here's a group for it.](http://forum.xda-deve
 * `uci config` which will return via standard output a JSON formatted configuration output representing the element domain model.
 * `uci actionpath` which will return via standard output a plaintext absolute path to the folder containing the helper executables.
 
+The `uci` back-end serves as the configuration to the application, declaring the interface elements and actions available to it. The location of the executable doesn't matter to the app as long as it has access to it via PATH. 
+
+The actionpath serves as a second-order executable environment that is internally used on top of PATH (it is just exported to PATH in the internal command shells). Its purpose is to facilitate separation of helper executables from other system executables. The actionpath is given the highest execution priority, above `/sbin`.
+
+The common implementation is to include it into the ramdisk of a kernel: this method allows binding of the controls to a specific kernel image. Optionally, it can be injected anywhere else such as the system partition and symlinked to `/xbin` or `/bin`. The latter requires that the domain model (uci config) be perpetually dynamic to avoid conflicts caused by differing kernel or OS versions.
+
 ### Actions
 
-An action is any executable found in the location provided by `uci actionpath`.
+An action is any executable found in the location provided by `uci actionpath` or in the common executable environments provided by PATH.
 
 An action is expected to be in itself a unique identifier inside the domain model of the application.
+
 Parameters may be concatenated to the action's executable name; the resulting string is an element's action.
 
 Example: `generic /sys/block/mmcblk0/queue/read_ahead_kb` defines an action to the `generic` executable and always passes `/sys/block/mmcblk0/queue/read_ahead_kb` as its first parameter.
@@ -28,6 +35,8 @@ Action executables are expected to have two modes of functioning:
 * Write-mode; The action is executed with an additional parameter representing an _action-value_, and is expected to return via standard output an _action-value_.
 
 An _action-value_ is an arbitrary value of undefined type and length, terminated by a `\n` newline character.
+
+The application remembers and saves action-values on a key-value basis, where the key is the unique identifier provided by the action itself. They are stored internally in a database in the system's application data under `com.af.synapse/databases/actionValueStore`.
 
 Example: `generic`
 ```sh
@@ -127,7 +136,7 @@ Each element represents a View inside the LinearLayout of a section.
 
 ### Localisation
 
-Localisation is supported on the element level. Currently section names, titles and descriptions are localisable.
+Localisation is supported on the element level. Any string-based interface elements can be localised.
 
 Where a non-localised element string would look as follows:
 ```javascript
