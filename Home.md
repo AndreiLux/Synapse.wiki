@@ -2,7 +2,10 @@
 
 [**Download on the Play Store**](https://play.google.com/store/apps/details?id=com.af.synapse)
 
-If you wish to discuss it on XDA: [Here's a group for it.](http://forum.xda-developers.com/group.php?groupid=1289)
+Discussions maybe be held or questions asked here: 
+
+* [Google+ community](https://plus.google.com/communities/108137360526908770337)
+* [XDA group](http://forum.xda-developers.com/group.php?groupid=1289)
 
 ### Initialization
 
