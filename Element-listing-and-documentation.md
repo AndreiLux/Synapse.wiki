@@ -137,7 +137,6 @@ An SPane creates combines an STitleBar with an SDescription for simplicity's sak
 
 ## SSeekBar
 
-Adds a seekable progress-bar. It includes granular "previous/minus" and "next/plus" controls, the seekbar itself, and labels which describe the default value, the current live or selected value, and the saved value.
 
 ```javascript
 SSeekBar:{
@@ -186,6 +185,57 @@ Title and description are inherited from STitleBar and padded on the left-side o
         A JSON object is given. Its parameters are treated as the value:key pairs for the SeekBar. The SeekBar acts the same as if it was given an array of integers, but also binds a specific label to each value.
 
         The `max`, `min`, `step`, `unit`, `weight` parameters are ignored in this mode.
+* _**`default`**_ String : The default action-value to which the element may be reset to.
+* _**`action`**_ String _@required_ : The element's action identifier.
+
+
+
+***
+
+
+
+## SOptionList
+
+Adds a checkbox with label as an element.
+
+```javascript
+SOptionList:{
+   title:"GPU max freq",
+   description:"Set the maximum freqency the GPU scales up to.",
+   default:480,
+   unit:"MHz",
+   action:"generic /sys/devices/platform/pvrsrvkm.0/sgx_dvfs_max_lock",
+   values:[
+      700,
+      640,
+      600,
+      532,
+      480,
+      350,
+      266,
+      177,
+   ]
+}
+```
+
+An SOptionList creates a drop-down option list with arbitrary values, optional title and description, and fine-tuning step decrease and increase buttons.
+
+Title and description are inherited from STitleBar and padded on the left-side of the element to point out to which element they belong.
+
+**Parameters:**
+* _**`title`**_ String : The text which appears on the pane.
+* _**`description`**_ String : The given text which appears.***
+* _**`unit`**_ String : The unit measure to be appended to the value labels.
+* _**`weight`**_ Float : An arbitrary multiplier applied _only to the value labels_ for presentational purposes.
+* _**`values`**_ :
+    * Array : [ String, String, ... ]
+
+        An array of string values. 
+    * Object : { String : String, String : String, ... }
+
+        A JSON object is given. Its parameters are treated as the value:key pairs for the OptionList. The OptionList acts the same as if it was given an array of strings, but also binds a specific label to each value.
+
+        The `unit` parameter is ignored in this mode.
 * _**`default`**_ String : The default action-value to which the element may be reset to.
 * _**`action`**_ String _@required_ : The element's action identifier.
 
