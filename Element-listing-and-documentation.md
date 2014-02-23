@@ -31,17 +31,17 @@ Below is a list of all current recognized elements.
 
 ## STitleBar
 
-![STitleBar](http://i.imgur.com/3mS08CG.png)
+Adds a bolded text-field as an element.
 
 ```javascript
-               STitleBar:{
-                  title:"Blinking effect"
-               }
+STitleBar:{
+    title:"Blinking effect"
+}
 ```
 ```javascript
-               STitleBar:{
-                  title:{en:"Blinking effect", fr:"Effet de clignotement"}
-               }
+STitleBar:{
+   title:{en:"Blinking effect", fr:"Effet de clignotement"}
+}
 ```
 
 An STitleBar creates a simple pane with highlighted background and bold, bright text.
@@ -56,21 +56,21 @@ An STitleBar creates a simple pane with highlighted background and bold, bright 
 
 ## SDescription
 
-![SDescription](http://i.imgur.com/Rkihe1H.png)
+Adds a simple text-field as an element.
 
 ```javascript
-               SDescription:{
-                  description:"The notification LED has two brightness modes, depending on the external brightness detected by the light sensor."
-               }
+SDescription:{
+   description:"The notification LED has two brightness modes, depending on the external brightness detected by the light sensor."
+}
 ```
 
 ```javascript
-               SDescription:{
-                  description:{ 
-                     en:"The notification LED has two brightness modes, depending on the external brightness detected by the light sensor.",
-                     fr:"L'LED de notification a deux modes de luminosité, en fonction de la luminosité extérieure détectée par le capteur de lumière."
-                  }
-               }
+SDescription:{
+   description:{ 
+      en:"The notification LED has two brightness modes, depending on the external brightness detected by the light sensor.",
+      fr:"L'LED de notification a deux modes de luminosité, en fonction de la luminosité extérieure détectée par le capteur de lumière."
+   }
+}
 ```
 
 An SDescription creates a simple text element with secondary dimmer textcolour.
@@ -86,13 +86,13 @@ An SDescription creates a simple text element with secondary dimmer textcolour.
 
 ## SPane
 
-![SPane](http://i.imgur.com/v5WDlZZ.png)
+Adds a separator between elements. The background is highlighted and text is bolded white. The element consists of a TitleBar and Description as sub-elements.
 
 ```javascript
-               SPane:{
-                  title:"Brightness",
-                  description:"The notification LED has two brightness modes, depending on the external brightness detected by the light sensor."
-               }
+SPane:{
+   title:"Brightness",
+   description:"The notification LED has two brightness modes, depending on the external brightness detected by the light sensor."
+}
 ```
 
 An SPane creates combines an STitleBar with an SDescription for simplicity's sake.
@@ -107,33 +107,58 @@ An SPane creates combines an STitleBar with an SDescription for simplicity's sak
 
 
 
+## SCheckBox
+
+Adds a checkbox with label as an element.
+
+```javascript
+SCheckBox:{
+   title:"Brightness",
+   description:"Enables mono output",
+   label:"Mono mixer",
+   default:0,
+   action:"generic /sys/class/misc/wolfson_control/switch_hp_mono"
+}
+```
+
+An SPane creates combines an STitleBar with an SDescription for simplicity's sake.
+
+**Parameters:**
+* _**`title`**_ String : The text which appears on the pane.
+* _**`description`**_ String : The given text which appears.***
+* _**`default`**_ Integer [ 0, 1 ] : The default action-value to which the element may be reset to.
+* _**`action`**_ Integer [ 0, 1 ] _@required_ : The element's action identifier.
+
+
+
+***
+
+
+
 ## SSeekBar
 
-![SSeekBar1](http://i.imgur.com/SBDoU7H.png)
+Adds a seekable progress-bar. It includes granular "previous/minus" and "next/plus" controls, the seekbar itself, and labels which describe the default value, the current live or selected value, and the saved value.
 
 ```javascript
-               SSeekBar:{
-                  title:"Low light environment brightness",
-                  min:1,
-                  max:120,
-                  unit:"mA",
-                  weight:0.125,
-                  default:5,
-                  action:"generic /sys/class/sec/led/led_lowpower_current"
-               }
+SSeekBar:{
+   title:"Low light environment brightness",
+   min:1,
+   max:120,
+   unit:"mA",
+   weight:0.125,
+   default:5,
+   action:"generic /sys/class/sec/led/led_lowpower_current"
+}
 ```
-![SSeekBar2](http://i.imgur.com/5EU4byu.png)
 
 ```javascript
-               SSeekBar:{
-                  title:"Fade-in time period",
-                  description:"Sets the time period of the rising slope.",
-                  max:2000,
-                  unit:"ms",
-                  step:50,
-                  default:300,
-                  action:"generic /sys/class/sec/led/led_fade_in_time"
-               }
+SSeekBar:{
+   title:"Fade-in time period",
+   description:"Sets the time period of the rising slope.",
+   unit:"mA",
+   weight:0.125,
+   action:"generic /sys/class/sec/led/led_fade_in_time"
+}
 ```
 
 An SSeekBar creates a progress-bar with a seeking element, optional title and description, and fine-tuning step decrease and increase buttons.
@@ -143,11 +168,24 @@ Title and description are inherited from STitleBar and padded on the left-side o
 **Parameters:**
 * _**`title`**_ String : The text which appears on the pane.
 * _**`description`**_ String : The given text which appears.
-* _**`max`**_ Integer _@required_ : The maximum value in the seek range.
+* _**`max`**_ Integer _@required_ : The maximum value in the seek range. 
+
+    NOTE: Only required if in arbitrary value mode, meaning if no `values` parameter is given.
 * _**`min`**_ Integer : The minimum value in the seek range. Defaults to 0 if not supplied.
 * _**`step`**_ Integer : Step size the in which values are seekable. Defaults to 1 if not supplied.
 * _**`unit`**_ String : The unit measure to be appended to the value labels.
 * _**`weight`**_ Float : An arbitrary multiplier applied _only to the value labels_ for presentational purposes.
+* _**`values`**_ :
+    * Array : [ Integer, Integer, ... ]
+
+        An array of integer values. The SeekBar will divide the snap-points to the amount of values given. It will also snap in relative position of given values between the minimal and maximal value.
+
+        The `max`, `min`, `step` parameters are ignored in this mode.
+    * Object : { Integer : String, Integer : String, ... }
+
+        A JSON object is given. Its parameters are treated as the value:key pairs for the SeekBar. The SeekBar acts the same as if it was given an array of integers, but also binds a specific label to each value.
+
+        The `max`, `min`, `step`, `unit`, `weight` parameters are ignored in this mode.
 * _**`default`**_ String : The default action-value to which the element may be reset to.
 * _**`action`**_ String _@required_ : The element's action identifier.
 
@@ -159,15 +197,15 @@ Title and description are inherited from STitleBar and padded on the left-side o
 
 ## SLiveLabel
 
-![SPane](http://i.imgur.com/WZROd8a.png)
+![SPane](http://i.imgur.com/WZROd8al.png)
 
 ```javascript
-               SLiveLabel:{
-                  title:"CPU temperature",
-                  description:"Temperature sensor data as read from the A15 cores. The A7 cores do not have dedicated sensors."
-                  refresh:250,
-                  action:"echo $(echo $(cat /sys/devices/platform/exynos5-tmu/curr_temp | tr , \" \") | { read C0 C1 C2 C3; echo \"Core 0:${C0%?}C° Core 1:${C1%?}C°@nCore 2:${C2%?}C° Core 3:${C3%?}C°\"; })"
-               }
+SLiveLabel:{
+   title:"CPU temperature",
+   description:"Temperature sensor data as read from the A15 cores. The A7 cores do not have dedicated sensors."
+   refresh:250,
+   action:"echo $(echo $(cat /sys/devices/platform/exynos5-tmu/curr_temp | tr , \" \") | { read C0 C1 C2 C3; echo \"Core 0:${C0%?}C° Core 1:${C1%?}C°@nCore 2:${C2%?}C° Core 3:${C3%?}C°\"; })"
+}
 ```
 
 An SPane creates combines an STitleBar with an SDescription for simplicity's sake.
