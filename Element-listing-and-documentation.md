@@ -135,6 +135,30 @@ An SPane creates combines an STitleBar with an SDescription for simplicity's sak
 
 
 
+## SButton
+
+```javascript
+SButton:{
+   label:"Detect live charging source",
+   action:"charge-source"
+}
+```
+
+Adds a button with label as an element.
+
+**Parameters:**
+* _**`label`**_ String : The text which appears on the button.
+* _**`action`**_ Void _@required_ : The element's action identifier.
+
+**NOTES:** 
+* Buttons action-scripts are not stored nor remembered by the application. They serve as simple triggers which are only activated by pressing on them, and any return value is only handled by being output via toast message to the user.
+
+
+
+***
+
+
+
 ## SSeekBar
 
 
@@ -196,8 +220,6 @@ Title and description are inherited from STitleBar and padded on the left-side o
 
 ## SOptionList
 
-Adds a checkbox with label as an element.
-
 ```javascript
 SOptionList:{
    title:"GPU max freq",
@@ -238,6 +260,30 @@ Title and description are inherited from STitleBar and padded on the left-side o
         The `unit` parameter is ignored in this mode.
 * _**`default`**_ String : The default action-value to which the element may be reset to.
 * _**`action`**_ String _@required_ : The element's action identifier.
+
+
+
+***
+
+
+
+## SColourPicker
+
+```javascript
+SColourPicker:{
+   default:"#F71100",
+   action:"colour scr_red"
+}
+```
+
+Adds an element which shows a colour element. Upon pressing the element, an advanced colour editor is called upon to be able to edit the colour value.
+
+
+**Parameters:**
+* _**`title`**_ String : The text which appears on the pane.
+* _**`description`**_ String : The given text which appears.***
+* _**`default`**_ [Hex colour](http://en.wikipedia.org/wiki/Web_colors) : The default action-value to which the element may be reset to.
+* _**`action`**_ [Hex colour](http://en.wikipedia.org/wiki/Web_colors) _@required_ : The element's action identifier.
 
 
 
