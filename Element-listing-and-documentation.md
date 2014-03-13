@@ -121,13 +121,36 @@ SCheckBox:{
 }
 ```
 
-An SPane creates combines an STitleBar with an SDescription for simplicity's sake.
-
 **Parameters:**
 * _**`title`**_ String : The text which appears on the pane.
 * _**`description`**_ String : The given text which appears.***
 * _**`default`**_ Integer [ 0, 1 ] : The default action-value to which the element may be reset to.
 * _**`action`**_ Integer [ 0, 1 ] _@required_ : The element's action identifier.
+
+
+
+***
+
+
+
+## SGeneric
+
+```javascript
+SGeneric:{
+   title:"Brightness",
+   description:"Enables mono output",
+   default:0,
+   action:"generic /sys/class/misc/wolfson_control/switch_hp_mono"
+}
+```
+
+An SGeneric creates a simple EditText with keyboard support.
+
+**Parameters:**
+* _**`title`**_ String : The text which appears on the pane.
+* _**`description`**_ String : The given text which appears.***
+* _**`default`**_ String : The default action-value to which the element may be reset to.
+* _**`action`**_ String _@required_ : The element's action identifier.
 
 
 
@@ -193,11 +216,12 @@ Title and description are inherited from STitleBar and padded on the left-side o
 * _**`description`**_ String : The given text which appears.
 * _**`max`**_ Integer _@required_ : The maximum value in the seek range. 
 
-    NOTE: Only required if in arbitrary value mode, meaning if no `values` parameter is given.
+    NOTE: Only required if in arbitrary value mode, meaning if no `values` parameter is given, except if in combination `listBound:false`.
 * _**`min`**_ Integer : The minimum value in the seek range. Defaults to 0 if not supplied.
 * _**`step`**_ Integer : Step size the in which values are seekable. Defaults to 1 if not supplied.
 * _**`unit`**_ String : The unit measure to be appended to the value labels.
 * _**`weight`**_ Float : An arbitrary multiplier applied _only to the value labels_ for presentational purposes.
+* _**`listBound`**_ Boolean [ true , false ] : A flag which sets label-matching of arbitrary mode with given values object parameters. Defaults to `true` if `values` is passed.
 * _**`values`**_ :
     * Array : [ Integer, Integer, ... ]
 
@@ -208,7 +232,7 @@ Title and description are inherited from STitleBar and padded on the left-side o
 
         A JSON object is given. Its parameters are treated as the value:key pairs for the SeekBar. The SeekBar acts the same as if it was given an array of integers, but also binds a specific label to each value.
 
-        The `max`, `min`, `step`, `unit`, `weight` parameters are ignored in this mode.
+        The `max`, `min`, `step`, `unit`, `weight` parameters are ignored in this mode, unless `listBound:false` is given. If so, SeekBar will behave the same as in arbitrary mode, but it will match values' labels to the ones given in the `values` parameter. For those who do not have a match, the generic `unit` label will apply.
 * _**`default`**_ String : The default action-value to which the element may be reset to.
 * _**`action`**_ String _@required_ : The element's action identifier.
 
@@ -304,7 +328,7 @@ SLiveLabel:{
 }
 ```
 
-An SPane creates combines an STitleBar with an SDescription for simplicity's sake.
+The SLiveLabel will display an auto-refreshing label element.
 
 **Parameters:**
 * _**`title`**_ String : The text which appears as a title label.
