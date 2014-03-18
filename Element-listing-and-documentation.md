@@ -21,7 +21,7 @@ An element is a JSON object with a single name/value-pair. The pair's name repre
 
 Below is a list of all current recognized elements.
 
-**NOTE:** For presentational purposes, the outer braces of the element JSON object in the examples are omitted, but still required.
+**NOTES:** For presentational purposes, the outer braces of the element JSON object in the examples are omitted, but still required.
 
 
 
@@ -78,6 +78,8 @@ An SDescription creates a simple text element with secondary dimmer textcolour.
 **Parameters:**
 * _**`description`**_ String/Object _@required_ : The given text which appears.
 
+**NOTES:** 
+* The element will parse and correctly display hyperlinks. The format is standard HTML anchor tags; `<a href='http://www.google.com'>Google</a>`.
 
 
 ***
@@ -233,6 +235,7 @@ Title and description are inherited from STitleBar and padded on the left-side o
         A JSON object is given. Its parameters are treated as the value:key pairs for the SeekBar. The SeekBar acts the same as if it was given an array of integers, but also binds a specific label to each value.
 
         The `max`, `min`, `step`, `unit`, `weight` parameters are ignored in this mode, unless `listBound:false` is given. If so, SeekBar will behave the same as in arbitrary mode, but it will match values' labels to the ones given in the `values` parameter. For those who do not have a match, the generic `unit` label will apply.
+* _**`absolute`**_ Boolean [ true, false ] : If a `values` parameter is given, an `absolute` option of true may override the relative positioning of snap-points.
 * _**`default`**_ String : The default action-value to which the element may be reset to.
 * _**`action`**_ String _@required_ : The element's action identifier.
 
@@ -333,7 +336,7 @@ The SLiveLabel will display an auto-refreshing label element.
 **Parameters:**
 * _**`title`**_ String : The text which appears as a title label.
 * _**`description`**_ String : The given text which appears.
-* _**`refresh`**_ Integer : The refresh rate in milliseconds of the element. Has a fixed minima of 50ms. Defaults to 2500 if not supplied.
+* _**`refresh`**_ Integer : The refresh rate in milliseconds of the element. Has a fixed minima of 50ms. Defaults to 2500 if not supplied. Supplying a value of 0 will make the element static and only read out its value at application start.
 * _**`style`**_ String : [ "bold", "italic", "italic bold" ]. Defaults to normal if not supplied.
 * _**`action`**_ String _@required_ : The element's action identifier.
 
