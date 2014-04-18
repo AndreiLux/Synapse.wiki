@@ -13,6 +13,73 @@
     * [SColourPicker](#scolourpicker-)
     * [SLiveLabel](#slivelabel-)
 
+
+### Notifiers and listeners [˄](#navigation)
+
+Notifiers and listeners can be defined as element parameters inside the elements.
+
+A notifier or listener's grammar is defined as:
+
+![notify and listen grammar](http://i.imgur.com/OuNrknF.png)
+
+The `on`-, `do`-, and `to`-clauses are defined as:
+
+![on-clause](http://i.imgur.com/xSmpahK.png)
+
+![do-clause](http://i.imgur.com/1Qu3pph.png)
+
+![to-clause](http://i.imgur.com/tQGpLeb.png)
+
+An `EVENT` is one of following:
+  * `SET`: Event at setting of a value in the element.
+  * `RESET`: Event at setting of a value to the defined default.
+  * `REFRESH`: Event at refreshing of a value from its action.
+  * `APPLY`: Event at application of a value.
+  * `CANCEL`: Event at cancellation of a value.
+
+An `ACTION` is an action, outside of the DOM and with discarded and non-evaluated action-value.
+
+A `TARGET` is an action that must be defined in the DOM.
+
+The `do`-clause takes one or more events on which a notification is triggered. For each triggering of an event, the `do`-clause is fired off. If the `do`-clause contains more events or actions, they are queued up and executed in the order in which they are defined. Each triggering is propagated to each of the members of the `to`-clause in the order in which they are defined.
+
+The `notify` parameter is defined in the element on which the `on` events are triggered from, and executes the `do` events in the `to` elements.
+
+The `listen` parameter is defined in the element on which the `do` events are executed on, and is triggered by the `on` events of the elements defined in `to`.
+
+_Example_:
+```javascript
+SOptionList:{
+    title:"Current governor",
+    description:"The governor in charge of CPUFreq scaling",
+    default:ondemand-sec,
+    action:"governor /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor",
+    values:[
+        userspace,
+        ondemand-sec,
+        performance,
+    ],
+    notify:[
+        {
+            on:APPLY,
+            do:[ REFRESH, CANCEL ],
+            to:"/sys/devices/system/cpu/cpufreq"
+        },
+        {
+            on:REFRESH,
+            do:REFRESH,
+            to:"/sys/devices/system/cpu/cpufreq"
+        }
+    ]
+}
+```
+On application of a changed value on the `SOptionList`, the `/sys/devices/system/cpu/cpufreq` target element will be sent a `REFRESH` and a `CANCEL` event. In this case, the target is an `STreeDescriptor` which builds governor tunables depending on the current governor. When we change the governor, we tell the `STreeDescriptor` it should refresh (rebuild) itself. However since a kernel governor does not remember tunables from a previous instance, the new tunables will have values that might differ from Synapse's saved values. As such, the `CANCEL` event is sent in sequence to "apply" the saved action-values.
+
+The `SOptionList` has a second notifier defined, this one is triggered on a `REFRESH` of the element. This is usually caused by resuming the application from the background. Since a governor might have been changed by a third-party, the `SOptionList` will need to communicate this to the `STreeDescriptor` to be able to rebuild its nodes.
+
+The example achieves inter-element dependencies and event, and action-chaining.
+
+
 ### Element syntax [˄](#navigation)
 
 An element is an object block inside the interface. It is defined inside a sections' `elements` value array.
