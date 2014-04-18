@@ -54,7 +54,7 @@ SOptionList:{
     title:"Current governor",
     description:"The governor in charge of CPUFreq scaling",
     default:ondemand-sec,
-    action:"governor /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor",
+    action:"generic /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor",
     values:[
         userspace,
         ondemand-sec,
