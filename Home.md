@@ -1,8 +1,10 @@
-* [Installation / compatibility](#installation--compatibility)
-* [Initialization](#initialization)
-* [Actions](#actions)
-* [JSON Domain Model](#json-domain-model)
-* [Localisation](#localisation)
+### Navigation
+
+* [Installation / compatibility](#installation--compatibility-)
+* [Initialization](#initialization-)
+* [Actions](#actions-)
+* [JSON Domain Model](#json-domain-model-)
+* [Localisation](#localisation-)
 * [Element listing and documentation] (./Element-listing-and-documentation)
     * [Element syntax](./Element-listing-and-documentation/#element-syntax-)
         * [STitleBar](./Element-listing-and-documentation/#stitlebar-)
@@ -16,7 +18,7 @@
         * [SColourPicker](./Element-listing-and-documentation/#scolourpicker-)
         * [SLiveLabel](./Element-listing-and-documentation/#slivelabel-)
 
-## Installation / compatibility
+## Installation / compatibility [˄](#navigation)
 
 [**Download on the Play Store**](https://play.google.com/store/apps/details?id=com.af.synapse)
 
@@ -25,7 +27,7 @@ Discussions maybe be held or questions asked here:
 * [Google+ community](https://plus.google.com/communities/108137360526908770337)
 
 
-### Initialization
+### Initialization [˄](#navigation)
 
 * Synapse expects a `su` program in the environment PATH to execute.
 * Synapse expects a `uci` program in the environment PATH to execute.
@@ -41,7 +43,7 @@ The actionpath serves as a second-order executable environment that is internall
 
 The common implementation is to include it into the ramdisk of a kernel: this method allows binding of the controls to a specific kernel image. Optionally, it can be injected anywhere else such as the system partition and symlinked to `/xbin` or `/bin`. The latter requires that the domain model (uci config) be perpetually dynamic to avoid conflicts caused by differing kernel or OS versions.
 
-### Actions
+### Actions [˄](#navigation)
 
 An action is any executable found in the location provided by `uci actionpath` or in the common executable environments provided by PATH.
 
@@ -107,7 +109,7 @@ esac
 ```
 The above translates a hexadecimal representation of a colour to, and from three sysfs nodes representing each component in decimal.
 
-### JSON domain model
+### JSON domain model [˄](#navigation)
 
 `uci config`, as mentioned, is expected to output a JSON formatted domain model of the interface elements.
 
@@ -155,7 +157,7 @@ A section contains a `name` key with the name of the section as its value, and a
 
 Each element represents a View inside the LinearLayout of a section.
 
-### Localisation
+### Localisation [˄](#navigation)
 
 Localisation is supported on the element level. Any string-based interface elements can be localised.
 
@@ -175,7 +177,7 @@ If your device is currently set to a country-specific locale such as `es_ES` for
 
 
 For a listing of available elements and their JSON notations please read:
-###[Element listing and documentation](https://github.com/AndreiLux/Synapse/wiki/Element-listing-and-documentation)
+###[Element listing and documentation](https://github.com/AndreiLux/Synapse/wiki/Element-listing-and-documentation) [˄](#navigation)
 
 A fully valid domain model can be now built given the previous described elements:
 ```javascript
