@@ -1,3 +1,20 @@
+### Navigation
+
+* [Element syntax](#element-syntax-)
+* Elements:
+    * [STitleBar](#stitlebar-)
+    * [SDescription](#sdescription-)
+    * [SPane](#spane-)
+    * [SCheckBox](#scheckbox-)
+    * [SGeneric](#sgeneric-)
+    * [SButton](#sbutton-)
+    * [SSeekBar](#sseekbar-)
+    * [SOptionList](#soptionlist-)
+    * [SColourPicker](#scolourpicker-)
+    * [SLiveLabel](#slivelabel-)
+
+### Element syntax [˄](#navigation)
+
 An element is an object block inside the interface. It is defined inside a sections' `elements` value array.
 
 All elements follow the following encapsulation syntax:
@@ -29,7 +46,7 @@ Below is a list of all current recognized elements.
 
 
 
-## STitleBar
+## STitleBar [˄](#navigation)
 
 Adds a bolded text-field as an element.
 
@@ -50,11 +67,13 @@ An STitleBar creates a simple pane with highlighted background and bold, bright 
 * _**`title`**_ String/Object _@required_ : The text which appears on the pane.
 
 
-***
 
 
 
-## SDescription
+
+
+
+## SDescription [˄](#navigation)
 
 Adds a simple text-field as an element.
 
@@ -82,11 +101,14 @@ An SDescription creates a simple text element with secondary dimmer textcolour.
 * The element will parse and correctly display hyperlinks. The format is standard HTML anchor tags; `<a href='http://www.google.com'>Google</a>`.
 
 
-***
 
 
 
-## SPane
+
+
+
+
+## SPane [˄](#navigation)
 
 Adds a separator between elements. The background is highlighted and text is bolded white. The element consists of a TitleBar and Description as sub-elements.
 
@@ -105,11 +127,12 @@ An SPane creates combines an STitleBar with an SDescription for simplicity's sak
 
 
 
-***
 
 
 
-## SCheckBox
+
+
+## SCheckBox [˄](#navigation)
 
 Adds a checkbox with label as an element.
 
@@ -131,11 +154,13 @@ SCheckBox:{
 
 
 
-***
 
 
 
-## SGeneric
+
+
+
+## SGeneric [˄](#navigation)
 
 ```javascript
 SGeneric:{
@@ -156,11 +181,13 @@ An SGeneric creates a simple EditText with keyboard support.
 
 
 
-***
 
 
 
-## SButton
+
+
+
+## SButton [˄](#navigation)
 
 ```javascript
 SButton:{
@@ -180,11 +207,13 @@ Adds a button with label as an element.
 
 
 
-***
 
 
 
-## SSeekBar
+
+
+
+## SSeekBar [˄](#navigation)
 
 
 ```javascript
@@ -241,11 +270,13 @@ Title and description are inherited from STitleBar and padded on the left-side o
 
 
 
-***
 
 
 
-## SOptionList
+
+
+
+## SOptionList [˄](#navigation)
 
 ```javascript
 SOptionList:{
@@ -290,11 +321,13 @@ Title and description are inherited from STitleBar and padded on the left-side o
 
 
 
-***
 
 
 
-## SColourPicker
+
+
+
+## SColourPicker [˄](#navigation)
 
 ```javascript
 SColourPicker:{
@@ -314,11 +347,13 @@ Adds an element which shows a colour element. Upon pressing the element, an adva
 
 
 
-***
 
 
 
-## SLiveLabel
+
+
+
+## SLiveLabel [˄](#navigation)
 
 ![SPane](http://i.imgur.com/WZROd8al.png)
 
