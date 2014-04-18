@@ -114,6 +114,8 @@ The above translates a hexadecimal representation of a colour to, and from three
 
 `uci config`, as mentioned, is expected to output a JSON formatted domain model of the interface elements.
 
+![Root grammar](http://i.imgur.com/Ouf0uzW.png)
+
 The root structure is:
 ```json
 {
@@ -162,17 +164,19 @@ Each element represents a View inside the LinearLayout of a section.
 
 Localisation is supported on the element level. Any string-based interface elements can be localised.
 
+![Localisable grammar](http://i.imgur.com/LQKC5JP.png)
+
 Where a non-localised element string would look as follows:
 ```javascript
-    description:"This is your desired default description language-independent"
+description:"This is your desired default description language-independent"
 ```
 A localised one would look as follows:
 ```javascript
-    description:{
-       en:"This is your desired English language localisation and also fall-back localisation.",
-       fr:"This is your French language localisation",
-       es:"This is your Spanish language localisation"
-    }
+description:{
+    en:"This is your desired English language localisation and also fall-back localisation.",
+    fr:"This is your French language localisation",
+    es:"This is your Spanish language localisation"
+}
 ```
 If your device is currently set to a country-specific locale such as `es_ES` for the Spain locale, if a `es_ES` locale is not specifically defined, the application will try to fall back to a general language locale. In the above case `es_ES` and `es_US` or any other regional locale of Spanish will fall back to `es`. Localisation codes are standard Java defines, [as listed here](http://www.oracle.com/technetwork/java/javase/javase7locales-334809.html), but also highly depend on the ROM.
 
