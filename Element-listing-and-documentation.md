@@ -2,7 +2,6 @@
 
 * [Notifiers and listeners](#notifiers-and-listeners-)
 * [Element syntax](#element-syntax-)
-* Elements:
     * [STitleBar](#stitlebar-)
     * [SDescription](#sdescription-)
     * [SPane](#spane-)
