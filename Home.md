@@ -114,7 +114,7 @@ The above translates a hexadecimal representation of a colour to, and from three
 
 `uci config`, as mentioned, is expected to output a JSON formatted domain model of the interface elements.
 
-![Root grammar](http://i.imgur.com/Ouf0uzW.png)
+![Root grammar](http://i.imgur.com/mrq6Wan.png)
 
 The root structure is:
 ```json
