@@ -1,10 +1,29 @@
-##  Installation / compatibility
+* [Installation / compatibility](#installation--compatibility)
+* [Initialization](#initialization)
+* [Actions](#actions)
+* [JSON Domain Model](#json-domain-model)
+* [Localisation](#localisation)
+* [Element listing and documentation] (./Element-listing-and-documentation)
+    * [Element syntax](./Element-listing-and-documentation/#element-syntax-)
+        * [STitleBar](./Element-listing-and-documentation/#stitlebar-)
+        * [SDescription](./Element-listing-and-documentation/#sdescription-)
+        * [SPane](./Element-listing-and-documentation/#spane-)
+        * [SCheckBox](./Element-listing-and-documentation/#scheckbox-)
+        * [SGeneric](./Element-listing-and-documentation/#sgeneric-)
+        * [SButton](./Element-listing-and-documentation/#sbutton-)
+        * [SSeekBar](./Element-listing-and-documentation/#sseekbar-)
+        * [SOptionList](./Element-listing-and-documentation/#soptionlist-)
+        * [SColourPicker](./Element-listing-and-documentation/#scolourpicker-)
+        * [SLiveLabel](./Element-listing-and-documentation/#slivelabel-)
+
+## Installation / compatibility
 
 [**Download on the Play Store**](https://play.google.com/store/apps/details?id=com.af.synapse)
 
 Discussions maybe be held or questions asked here: 
 
 * [Google+ community](https://plus.google.com/communities/108137360526908770337)
+
 
 ### Initialization
 
