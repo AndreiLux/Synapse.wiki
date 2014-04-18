@@ -6,6 +6,7 @@
 * [JSON Domain Model](#json-domain-model-)
 * [Localisation](#localisation-)
 * [Element listing and documentation] (./Element-listing-and-documentation)
+    * [Notifiers and listeners](./Element-listing-and-documentation/#notifiers-and-listeners-)
     * [Element syntax](./Element-listing-and-documentation/#element-syntax-)
         * [STitleBar](./Element-listing-and-documentation/#stitlebar-)
         * [SDescription](./Element-listing-and-documentation/#sdescription-)
