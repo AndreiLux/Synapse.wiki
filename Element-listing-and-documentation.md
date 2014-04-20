@@ -23,13 +23,9 @@ A notifier or listener's grammar is defined as:
 
 ![notify and listen grammar](http://i.imgur.com/OuNrknF.png)
 
-The `on`-, `do`-, and `to`-clauses are defined as:
+The `on`-clause is defined as:
 
 ![on-clause](http://i.imgur.com/xSmpahK.png)
-
-![do-clause](http://i.imgur.com/1Qu3pph.png)
-
-![to-clause](http://i.imgur.com/tQGpLeb.png)
 
 An `EVENT` is one of following:
   * `SET`: Event at setting of a value in the element.
@@ -38,9 +34,24 @@ An `EVENT` is one of following:
   * `APPLY`: Event at application of a value.
   * `CANCEL`: Event at cancellation of a value.
 
-An `ACTION` is an action, outside of the DOM and with discarded and non-evaluated action-value.
 
-A `TARGET` is an action that must be defined in the DOM.
+The `do`-clause is defined as:
+
+![do-clause](http://i.imgur.com/1Qu3pph.png)
+
+An `ACTION` is an action, outside of the DOM and with discarded and non-evaluated return action-value. An action has the following variable tokens available:
+  * `@SET`: The set value of the element.
+  * `@SAVED`: The saved value of the element.
+  * `@LIVE`: The live value of the element. This will be freshly read on action execution.
+  * `@ACTION`: The element action identifier.
+
+
+The `to`-clause is defined as:
+
+![to-clause](http://i.imgur.com/tQGpLeb.png)
+
+A `TARGET` is an action identifier that must be defined in the DOM.
+
 
 The `do`-clause takes one or more events on which a notification is triggered. For each triggering of an event, the `do`-clause is fired off. If the `do`-clause contains more events or actions, they are queued up and executed in the order in which they are defined. Each triggering is propagated to each of the members of the `to`-clause in the order in which they are defined.
 
