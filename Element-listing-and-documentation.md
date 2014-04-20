@@ -12,6 +12,7 @@
     * [SOptionList](#soptionlist-)
     * [SColourPicker](#scolourpicker-)
     * [SLiveLabel](#slivelabel-)
+    * [STreeDescriptor](#streedescriptor-)
 
 
 ### Notifiers and listeners [˄](#navigation)
@@ -219,6 +220,13 @@ SCheckBox:{
 * _**`default`**_ Integer [ 0, 1 ] : The default action-value to which the element may be reset to.
 * _**`action`**_ Integer [ 0, 1 ] _@required_ : The element's action identifier.
 
+**Events:**
+* `SET`: Triggered and propagated from UI when value is changed.
+* `REFRESH`: Will refresh the action-value from the action. Triggered and propagated from application life-cycle.
+* `APPLY`: Will apply the current state. Triggered and propagated from UI.
+* `CANCEL`: Will cancel the changed state to the saved one. Triggered and propagated from UI.
+* `RESET`: Will reset to the default value. Triggered and propagated from UI.
+
 
 
 
@@ -246,6 +254,13 @@ An SGeneric creates a simple EditText with keyboard support.
 * _**`default`**_ String : The default action-value to which the element may be reset to.
 * _**`action`**_ String _@required_ : The element's action identifier.
 
+**Events:**
+* `SET`: Triggered and propagated from UI when value is changed.
+* `REFRESH`: Will refresh the action-value from the action. Triggered and propagated from application life-cycle.
+* `APPLY`: Will apply the current state. Triggered and propagated from UI.
+* `CANCEL`: Will cancel the changed state to the saved one. Triggered and propagated from UI.
+* `RESET`: Will reset to the default value. Triggered and propagated from UI.
+
 
 
 
@@ -268,6 +283,9 @@ Adds a button with label as an element.
 **Parameters:**
 * _**`label`**_ String : The text which appears on the button.
 * _**`action`**_ Void _@required_ : The element's action identifier.
+
+**Events:**
+* `APPLY`: Will execute action. Triggered and propagated from UI.
 
 **NOTES:** 
 * Buttons action-scripts are not stored nor remembered by the application. They serve as simple triggers which are only activated by pressing on them, and any return value is only handled by being output via toast message to the user.
@@ -335,6 +353,13 @@ Title and description are inherited from STitleBar and padded on the left-side o
 * _**`default`**_ String : The default action-value to which the element may be reset to.
 * _**`action`**_ String _@required_ : The element's action identifier.
 
+**Events:**
+* `SET`: Triggered and propagated from UI when value is changed.
+* `REFRESH`: Will refresh the action-value from the action. Triggered and propagated from application life-cycle.
+* `APPLY`: Will apply the current state. Triggered and propagated from UI.
+* `CANCEL`: Will cancel the changed state to the saved one. Triggered and propagated from UI.
+* `RESET`: Will reset to the default value. Triggered and propagated from UI.
+
 
 
 
@@ -386,6 +411,13 @@ Title and description are inherited from STitleBar and padded on the left-side o
 * _**`default`**_ String : The default action-value to which the element may be reset to.
 * _**`action`**_ String _@required_ : The element's action identifier.
 
+**Events:**
+* `SET`: Triggered and propagated from UI when value is changed.
+* `REFRESH`: Will refresh the action-value from the action. Triggered and propagated from application life-cycle.
+* `APPLY`: Will apply the current state. Triggered and propagated from UI.
+* `CANCEL`: Will cancel the changed state to the saved one. Triggered and propagated from UI.
+* `RESET`: Will reset to the default value. Triggered and propagated from UI.
+
 
 
 
@@ -412,7 +444,10 @@ Adds an element which shows a colour element. Upon pressing the element, an adva
 * _**`default`**_ [Hex colour](http://en.wikipedia.org/wiki/Web_colors) : The default action-value to which the element may be reset to.
 * _**`action`**_ [Hex colour](http://en.wikipedia.org/wiki/Web_colors) _@required_ : The element's action identifier.
 
-
+**Events:**
+* `APPLY`: Will apply the current state. Triggered and propagated from UI.
+* `CANCEL`: Will cancel the changed state to the saved one. Triggered and propagated from UI.
+* `RESET`: Will reset to the default value. Triggered and propagated from UI.
 
 
 
@@ -445,3 +480,74 @@ The SLiveLabel will display an auto-refreshing label element.
 **NOTES:** 
 * If an action is provided as in-line bash script, as in the example, please be aware of additional need of character escaping due to JSON formatting.
 * Due to limitations in how actions are handled, `\n` newlines are omitted. Use `@n` to create a newline in the resulting TextView.
+
+
+
+
+## STreeDescriptor [˄](#navigation)
+
+```javascript
+STreeDescriptor:{
+	path:"/sys/devices/system/cpu/cpufreq",
+	generic: {
+		directory: {
+			STreeDescriptor:{
+				generic: {
+					directory: {},
+					element: {
+						SGeneric: { title:"@NAME" }
+					}
+				},
+				matched: {
+					elements: [
+						{ "sampling_rate" : {
+							SSeekBar: {
+								title:"Sampling rate",
+								description:"Controls the frequency in which the governor polls for frequency changes.",
+								min:10000, max:100000, step:10000, unit:"ms"
+							}
+						}}
+					]
+				},
+				exclude: [
+					"cpu_utilization",
+					"sampling_rate_min",
+					"up_threshold_h",
+					"up_threshold_l"
+				]
+			}
+		}
+	},
+	exclude: [ "ondemand", "iks-cpufreq" ]
+}
+```
+
+The STreeDescriptor is given a root path, and parses the directory of that path. It is provided generic and matched element descriptors, with which it builds new elements for each leaf in the tree. 
+
+**Parameters:**
+* _**`path`**_ String _@required_ : The tree's root path. If the tree is a sub-tree, this will be automatically populated with the directory path of the parent's leaf.
+* _**`generic`**_ :
+    * _**`directory`**_ Element: The generic directory descriptor. All sub-directories in the current level will be an instance of this element. In almost all circumstances, a child STreeDescriptor element.
+    * _**`element`**_ Element: The generic element descriptor. All leaf nodes in the tree will be an instance of this element.
+* _**`matched`**_ :
+    * _**`directories`**_ Array [ { MatchingName : Element }, ... ] : If a sub-directory matches the given name, then take that as the descriptor element.
+    * _**`elements`**_ Array [ { MatchingName : Element }, ... ] : If a leaf node matches the given name, then take that as the descriptor element.
+* _**`exclude`**_ Array [ String, ... ]: A list of given leafs that should be ignored in the tree, no elements will be generated for them.
+
+**Events:**
+* `REFRESH`: Will cause a collapse and rebuilding of the STreeDescriptor.
+* `APPLY`: Will propagate the event to all child elements.
+* `CANCEL`: Will propagate the event to all child elements.
+* `RESET`: Will propagate the event to all child elements.
+
+An STreeDescriptor may have STreeDescriptor sub-elements defined in the `directory` and `directories` parameters. The path of such sub-elements are automatically populated and is not required to be defined.
+
+Elements created by the descriptor may choose to define custom actions, or to choose to be populated by a default one. A custom action will be appended the current leaf's absolute path as an added parameter at element generation. If no action is defined, then the application defaults to `generic <path>`.
+
+Generic elements may make use of the `@BASENAME` (basename of file), `@NAME` (basename of file with underscores replaced by spaces), and `@PATH` (full absolute path of file) as variables in the descriptor definition fields of `action` and `title`. 
+
+Matched elements may use them in the `action` field of their descriptor.
+
+**NOTES:** 
+
+The STreeDescriptor currently appends all elements in a section at the end of a section. As such, the STreeDescriptor should be defined at the end of a section to avoid separation between elements. This applies at initial parsing and also on a collapse/rebuild caused by `REFRESH`
