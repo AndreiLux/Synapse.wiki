@@ -551,3 +551,6 @@ Matched elements may use them in the `action` field of their descriptor.
 **NOTES:** 
 
 The STreeDescriptor currently appends all elements in a section at the end of a section. As such, the STreeDescriptor should be defined at the end of a section to avoid separation between elements. This applies at initial parsing and also on a collapse/rebuild caused by `REFRESH`
+
+If a tree and its elements are dependent on another element in the DOM, then that element must be defined before the STreeDescriptor for the applying on boot of the element values to work, otherwise element values of an invalid tree will be applied before the valid tree comes to life.
+I.E: A governor must already be switched/applied before the values of the tunables are applied, otherwise the tuneables will not yet exist.
