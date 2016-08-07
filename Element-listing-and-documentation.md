@@ -1,20 +1,5 @@
 ### Navigation
 
-* [Notifiers and listeners](#notifiers-and-listeners-)
-* [Element syntax](#element-syntax-)
-    * [STitleBar](#stitlebar-)
-    * [SDescription](#sdescription-)
-    * [SPane](#spane-)
-    * [SCheckBox](#scheckbox-)
-    * [SGeneric](#sgeneric-)
-    * [SButton](#sbutton-)
-    * [SSeekBar](#sseekbar-)
-    * [SOptionList](#soptionlist-)
-    * [SColourPicker](#scolourpicker-)
-    * [SLiveLabel](#slivelabel-)
-    * [STreeDescriptor](#streedescriptor-)
-
-
 ### Notifiers and listeners [˄](#navigation)
 
 Notifiers and listeners can be defined as element parameters inside the elements.
